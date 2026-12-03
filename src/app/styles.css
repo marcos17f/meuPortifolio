@@ -46,11 +46,10 @@ small { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; co
 .tag { position: absolute; top: 92px; right: var(--pad); z-index: 3; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 6px; }
 .tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
 .role { position: absolute; top: 92px; left: var(--pad); z-index: 3; display: grid; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); line-height: 1.5; }
-.giant { position: absolute; left: 0; right: 0; top: 11%; text-align: center; font-family: var(--font-display), sans-serif; font-size: clamp(5rem, 21vw, 19rem); line-height: 1; color: var(--red); pointer-events: none; z-index: 0; }
-.photo { position: absolute; left: 50%; bottom: -2%; transform: translateX(-30%); width: min(58vw, 96svh, 760px); aspect-ratio: 1; z-index: 2; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); filter: drop-shadow(18px 0 40px rgba(255, 40, 10, 0.45)); }
-.photo img { object-fit: contain; object-position: center bottom; opacity: 0; transition: opacity 1.2s ease; }
-.photo img.show { opacity: 1; }
-.photo.b-go img.show { animation: colorize 1.4s ease both; }
+.giant { translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -7px); transition: translate 0.3s ease-out; position: absolute; left: 0; right: 0; top: 11%; text-align: center; font-family: var(--font-display), sans-serif; font-size: clamp(5rem, 21vw, 19rem); line-height: 1; color: var(--red); pointer-events: none; z-index: 0; }
+.photo { translate: calc(var(--mx, 0) * 18px) calc(var(--my, 0) * 10px); transition: translate 0.3s ease-out; position: absolute; left: 50%; bottom: -2%; transform: translateX(-30%); width: min(58vw, 96svh, 760px); aspect-ratio: 1; z-index: 2; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); filter: drop-shadow(18px 0 40px rgba(255, 40, 10, 0.45)); }
+.photo img { object-fit: contain; object-position: center bottom; }
+.photo.b-go img { animation: colorize 1.4s ease both; }
 @keyframes colorize { from { filter: grayscale(1) brightness(0.55); } to { filter: none; } }
 .intro { position: relative; z-index: 3; max-width: 400px; display: grid; gap: 12px; justify-items: start; }
 .script { font-family: var(--font-script), cursive; font-size: 2rem; font-style: italic; margin-bottom: -12px; }
