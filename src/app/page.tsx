@@ -26,7 +26,7 @@ const contacts = [
   ["WhatsApp", "(61) 99907-5453", "https://wa.me/5561999075453?text=Olá,%20Marcos!%20Vi%20seu%20portfólio%20e%20quero%20conversar%20sobre%20um%20projeto."],
   ["Agenda", "30 min de diagnóstico", "https://wa.me/5561999075453?text=Olá,%20Marcos!%20Quero%20agendar%20um%20diagnóstico%20de%2030%20min."],
   ["GitHub", "marcos17f", "https://github.com/marcos17f"],
-  ["LinkedIn", "marcos-felipe", "https://www.linkedin.com/in/marcos-felipe-aa06b5197"],
+  ["LinkedIn", "in/marcos17f", "https://www.linkedin.com/in/marcos17f/"],
   ["Instagram", "@dev.mfmarcos", "https://www.instagram.com/dev.mfmarcos/"],
   ["Onde", "Bom Jesus - PI, atendendo o Brasil inteiro", ""],
 ]
@@ -142,7 +142,7 @@ export default function Home() {
         <span className="soc" data-b>
           <a href="https://wa.me/5561999075453" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">{icon("M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z")}</a>
           <a href="https://github.com/marcos17f" aria-label="GitHub">{icon("M9 19c-4 1-4-2-6-2M15 22v-3.5a3 3 0 0 0-1-2.5c3 0 6-1.5 6-5.5a4.500 4.500 0 0 0-1-3 4 4 0 0 0 0-3s-1 0-3 1.500a10 10 0 0 0-5 0C8 4 7 4 7 4a4 4 0 0 0 0 3 4.500 4.500 0 0 0-1 3c0 4 3 5.500 6 5.500a3 3 0 0 0-1 2.500V22")}</a>
-          <a href="https://www.linkedin.com/in/marcos-felipe-aa06b5197" aria-label="LinkedIn">{icon("M4 4h16v16H4zM8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7")}</a>
+          <a href="https://www.linkedin.com/in/marcos17f/" aria-label="LinkedIn">{icon("M4 4h16v16H4zM8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7")}</a>
           <a href="https://www.instagram.com/dev.mfmarcos/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">{icon("M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17.5 6.5v.01")}</a>
           <a href="mailto:okissidamaph3@gmail.com" aria-label="E-mail">{icon("M4 6h16v12H4zM4 7l8 6 8-6")}</a>
           <a href="#top" aria-label="Voltar ao início">{icon("M12 19V5M5 12l7-7 7 7")}</a>
