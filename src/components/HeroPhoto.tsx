@@ -19,7 +19,7 @@ export default function HeroPhoto() {
 
   return (
     <div className="photo" data-b>
-      <Image src="/marcos-hero.png" alt="Marcos Felipe" fill priority sizes="(max-width: 800px) 96vw, 720px" className="show" />
+      <Image src="/foto-marcos.jpg" alt="Marcos Felipe" fill priority sizes="(max-width: 800px) 70vw, 440px" className="show" />
     </div>
   )
 }
