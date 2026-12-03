@@ -270,3 +270,22 @@ footer .soc { display: flex; gap: 14px; }
 .wa-in textarea { flex: 1; resize: none; border: 0; outline: 0; border-radius: 20px; padding: 9px 14px; background: #2a3942; color: var(--fg); font: inherit; font-size: 0.82rem; max-height: 90px; }
 .wa-in button { width: 38px; height: 38px; border-radius: 50%; background: #25d366; color: #fff; flex: none; }
 @media (max-width: 560px) { .wa { bottom: 100px; } }
+
+/* celular e tablet: a capa vira uma coluna (título, foto, apresentação, números) */
+@media (max-width: 900px) {
+  .hero { display: flex; flex-direction: column; align-items: stretch; gap: 16px; min-height: auto; padding: 84px var(--pad) 40px; }
+  .role, .tag { position: static; order: 1; }
+  .tag { order: 2; }
+  .giant { position: static; order: 3; right: auto; font-size: 21vw; line-height: 0.95; translate: none; margin-top: 6px; }
+  .photo { position: relative; order: 4; transform: none; translate: none; width: min(78vw, 340px); margin: -4px auto 0; bottom: auto; left: auto; }
+  .intro { order: 5; }
+  .stats { order: 6; grid-template-columns: repeat(3, 1fr); width: auto; justify-self: stretch; gap: 10px; }
+  .stats p { grid-column: 1 / -1; }
+  .stats div { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .strip { display: none; }
+  .stage { aspect-ratio: 4 / 3; }
+  .mock { grid-template-columns: 1fr; }
+  .m-side, .m-panel { display: none; }
+  footer { flex-wrap: wrap; justify-content: center; text-align: center; }
+  .wa { right: 14px; }
+}
