@@ -250,3 +250,23 @@ footer .soc { display: flex; gap: 14px; }
 /* digitação (como no vídeo): o texto aparece da esquerda para a direita, com cursor */
 .b-type { animation: typing var(--td, 0.6s) steps(var(--tn, 12)) both; border-right: 2px solid transparent; }
 @keyframes typing { from { clip-path: inset(0 100% 0 0); border-right-color: var(--fg); } 99% { border-right-color: var(--fg); } to { clip-path: inset(0 0 0 0); border-right-color: transparent; } }
+
+/* botão do WhatsApp na lateral, abre como um chat */
+.wa { position: fixed; right: 20px; bottom: 112px; z-index: 70; display: grid; justify-items: end; gap: 12px; }
+.wa-fab { width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; font-size: 1.8rem; line-height: 1; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4); transition: transform 0.2s; }
+.wa-fab:hover { transform: scale(1.08); }
+.wa-box { width: min(320px, calc(100vw - 40px)); border-radius: 16px; overflow: hidden; background: #0b141a; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); animation: wa-in 0.25s ease both; }
+@keyframes wa-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+.wa-box header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: #075e54; }
+.wa-box header div { flex: 1; line-height: 1.25; }
+.wa-box header strong { display: block; font-size: 0.9rem; }
+.wa-box header small { color: rgba(255, 255, 255, 0.75); font-size: 0.6rem; text-transform: none; letter-spacing: 0; }
+.wa-box header button { font-size: 1.5rem; line-height: 1; color: #fff; }
+.wa-av { width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: block; }
+.wa-av img { object-fit: cover; width: 100%; height: 100%; }
+.wa-body { padding: 18px 14px; min-height: 110px; background: #0b141a; }
+.wa-msg { background: #202c33; border-radius: 0 12px 12px 12px; padding: 10px 12px; font-size: 0.82rem; max-width: 90%; }
+.wa-in { display: flex; align-items: flex-end; gap: 8px; padding: 10px; background: #111b21; }
+.wa-in textarea { flex: 1; resize: none; border: 0; outline: 0; border-radius: 20px; padding: 9px 14px; background: #2a3942; color: var(--fg); font: inherit; font-size: 0.82rem; max-height: 90px; }
+.wa-in button { width: 38px; height: 38px; border-radius: 50%; background: #25d366; color: #fff; flex: none; }
+@media (max-width: 560px) { .wa { bottom: 100px; } }

@@ -6,6 +6,7 @@ import Timeline from "@/components/Timeline"
 import { ReplayCard, Ask } from "@/components/ContactCard"
 import ToTop from "@/components/ToTop"
 import Builder from "@/components/Builder"
+import WhatsAppChat from "@/components/WhatsAppChat"
 import { projects } from "@/data/projects"
 
 const steps = [
@@ -149,6 +150,7 @@ export default function Home() {
         </span>
       </footer>
       <ToTop />
+      <WhatsAppChat />
       <Builder />
     </main>
   )
