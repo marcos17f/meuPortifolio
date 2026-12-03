@@ -46,7 +46,7 @@ small { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; co
 .tag { position: absolute; top: 92px; right: var(--pad); z-index: 3; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 6px; }
 .tag i { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
 .role { position: absolute; top: 92px; left: var(--pad); z-index: 3; display: grid; font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); line-height: 1.5; }
-.giant { translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -7px); transition: translate 0.3s ease-out; position: absolute; left: 0; right: 0; top: 11%; text-align: center; font-family: var(--font-display), sans-serif; font-size: clamp(5rem, 21vw, 19rem); line-height: 1; color: var(--red); pointer-events: none; z-index: 0; }
+.giant { translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -7px); transition: translate 0.3s ease-out; position: absolute; left: 0; right: calc(var(--pad) + 250px); top: 11%; text-align: center; font-family: var(--font-display), sans-serif; font-size: clamp(4rem, 16vw, 16rem); line-height: 1; color: var(--red); pointer-events: none; z-index: 0; }
 .photo { translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 8px); transition: translate 0.3s ease-out; position: absolute; left: 50%; bottom: 14%; transform: translateX(-8%); width: min(32vw, 60svh, 440px); aspect-ratio: 1; z-index: 2; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 0 90px rgba(255, 61, 31, 0.4), 0 30px 60px rgba(0, 0, 0, 0.6); }
 .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 45%, rgba(255, 40, 10, 0.32)); mix-blend-mode: screen; pointer-events: none; }
 .photo img { object-fit: cover; }
@@ -227,6 +227,7 @@ footer .soc { display: flex; gap: 14px; }
   .nav nav { display: none; }
   .hero { grid-template-columns: 1fr; padding-top: 110px; align-content: end; }
   .photo { width: min(70vw, 360px); bottom: 12%; transform: translateX(-50%); }
+  .giant { right: 0; font-size: clamp(3.5rem, 20vw, 9rem); }
   .intro { max-width: none; }
   .stats { justify-self: start; width: auto; }
   .strip { display: none; }
