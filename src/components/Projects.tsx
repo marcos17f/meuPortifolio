@@ -1,12 +1,50 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import Image from "next/image"
 import Tools from "./Tools"
-import { projects, type Category } from "@/data/projects"
+import { categories, projects, type Category, type Project } from "@/data/projects"
 
-const tabs: ("Todos" | Category)[] = ["Todos", "Saúde", "Beleza", "Lojas", "Serviços", "Sistemas"]
 const FEATURED = 3
+const count = (c: Category) => projects.filter((p) => p.category === c).length
+// só mostra nichos que têm projeto
+const tabs: ("Todos" | Category)[] = ["Todos", ...categories.filter((c) => count(c) > 0)]
+
+// Cartão do projeto: ao passar o mouse (ou focar), toca um vídeo curto rolando o site.
+function Card({ p, i }: { p: Project; i: number }) {
+  const video = useRef<HTMLVideoElement>(null)
+  const [on, setOn] = useState(false)
+  const [broken, setBroken] = useState(false)
+
+  const play = () => {
+    const v = video.current
+    if (!v || broken) return
+    if (!v.getAttribute("src")) v.src = p.preview // só baixa o vídeo na primeira vez
+    v.play().then(() => setOn(true)).catch(() => {})
+  }
+  const stop = () => {
+    const v = video.current
+    setOn(false)
+    if (v) { v.pause(); v.currentTime = 0 }
+  }
+
+  return (
+    <a className="card" data-b href={p.url} target="_blank" rel="noopener noreferrer" onMouseEnter={play} onMouseLeave={stop} onFocus={play} onBlur={stop}>
+      <div className={`shot${on ? " playing" : ""}`}>
+        <Image src={p.cover} alt={`Print do site ${p.title}`} fill sizes="(max-width: 800px) 100vw, 33vw" />
+        <video ref={video} muted loop playsInline preload="none" aria-hidden="true" onError={() => setBroken(true)} />
+      </div>
+      <div className="meta">
+        <span className="num">{String(i + 1).padStart(2, "0")}</span>
+        <div>
+          <strong>{p.title}</strong>
+          <small>{p.category}</small>
+        </div>
+        <span className="arrow">↗</span>
+      </div>
+    </a>
+  )
+}
 
 export default function Projects() {
   const [tab, setTab] = useState<(typeof tabs)[number]>("Todos")
@@ -34,6 +72,7 @@ export default function Projects() {
           {tabs.map((t) => (
             <button key={t} role="tab" aria-selected={t === tab} className={t === tab ? "on" : ""} onClick={() => setTab(t)}>
               {t}
+              <sup>{t === "Todos" ? projects.length : count(t)}</sup>
             </button>
           ))}
         </div>
@@ -45,19 +84,7 @@ export default function Projects() {
 
       <div className="grid">
         {shown.map((p, i) => (
-          <a key={p.url} className="card" data-b href={p.url} target="_blank" rel="noopener noreferrer">
-            <div className="shot">
-              <Image src={p.cover} alt={`Print do site ${p.title}`} fill sizes="(max-width: 800px) 100vw, 33vw" />
-            </div>
-            <div className="meta">
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <strong>{p.title}</strong>
-                <small>{p.category}</small>
-              </div>
-              <span className="arrow">↗</span>
-            </div>
-          </a>
+          <Card key={p.url} p={p} i={i} />
         ))}
         {!shown.length && <p className="empty">Nenhum projeto encontrado.</p>}
       </div>

@@ -1,16 +1,26 @@
 "use client"
 
 import { useState } from "react"
-import { projects, type Category } from "@/data/projects"
+import { categories, projects, type Category } from "@/data/projects"
 
-const cats: Category[] = ["Saúde", "Beleza", "Lojas", "Serviços", "Sistemas"]
 const blurb: Record<Category, string> = {
   Saúde: "Consultórios e clínicas com site claro, agendamento pelo WhatsApp e foco em passar confiança.",
   Beleza: "Estúdios com portfólio visual forte e contato direto com quem quer agendar.",
-  Lojas: "Lojas virtuais e catálogos que mostram o produto e levam o cliente até a compra.",
-  Serviços: "Sites de consultoria, advocacia e vagas, organizados para gerar contatos.",
+  Joias: "Vitrine de joias e semijoias com fotos grandes e pedido simples.",
+  Advocacia: "Escritório com visual sóbrio, áreas de atuação claras e contato direto.",
+  Arquitetura: "Escritórios e projetistas com portfólio de ambientes e render como protagonista.",
+  Imóveis: "Imobiliária de alto padrão com vitrine de imóveis e atendimento rápido.",
+  Agro: "Loja e catálogo para o campo: drones, irrigação e insumos.",
+  Moda: "Lojas de roupas e calçados com vitrine por categoria e compra pelo WhatsApp.",
+  Tecnologia: "Lojas de celulares e informática, com catálogo e entrega.",
+  Motos: "Concessionária de motos elétricas com modelos, parcelamento e contato.",
+  Gastronomia: "Cardápios e páginas de pedido para pizzaria, cafeteria e marcas de bebida.",
+  "RH e Empregos": "Agências e consultorias com vagas, cadastro de currículos e captação de empresas.",
+  Cursos: "Páginas de venda e inscrição para cursos, imersões e eventos.",
   Sistemas: "Painéis, cadastros e sistemas que tiram trabalho repetido do dia a dia.",
+  Estudos: "Desafios, clones e templates para treinar front-end e interface.",
 }
+const cats = categories.filter((c) => projects.some((p) => p.category === c))
 
 export default function Timeline() {
   const [open, setOpen] = useState<Category>("Saúde")
